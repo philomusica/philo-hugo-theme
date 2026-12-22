@@ -139,16 +139,10 @@ window.processPayment = async function processPayment(event) {
 			order[input.id] = input.value
 		else {
 			let answer;
-			switch (input.value) {
-				case "on":
-					answer = "yes";
-					break;
-				case "off":
-					answer = "no";
-					break;
-				default:
-					answer = input.value;
-					break;
+			if (input.type === "checkbox") {
+				answer = input.checked ? "yes" : "no";
+			} else {
+				answer = input.value;
 			}
 			const concertId = input.dataset.concertid;
 			const additionalField = {
