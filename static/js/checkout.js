@@ -79,6 +79,9 @@ function addPerPurchaseField(field, concertId) {
 			case "checkbox":
 				addCheckboxField(field, concertId, user);
 				break;
+			case "select":
+				addSelectField(field, concertId, user);
+				break;
 		}
 	}
 }
